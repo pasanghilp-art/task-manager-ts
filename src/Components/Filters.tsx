@@ -1,7 +1,12 @@
 import "./Filter.css";
+import type { FilterOption } from "../App";
 
-export function Filters({ filterPriority, setFilterPriority }) {
-    const filterClicked = (priority) => {
+type FiltersProps = {
+    filterPriority: FilterOption;
+    setFilterPriority: React.Dispatch<React.SetStateAction<FilterOption>>
+}
+export function Filters({ filterPriority, setFilterPriority }: FiltersProps) {
+    const filterClicked = (priority: FilterOption) => {
         setFilterPriority(priority);
     };
     return (

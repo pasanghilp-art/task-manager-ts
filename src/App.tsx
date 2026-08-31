@@ -3,11 +3,15 @@ import { HomePage } from "./Pages/HomePage";
 import "./App.css";
 
 export type Task = {
-    id: number;
+    id: string;
     text: string;
-    priority: "low" | "medium" | "high";
-    completed: boolean;
+    priority: "low" | "med" | "high";
+    done: boolean;
+    created: number;
 }
+
+export type FilterOption = "all" | "high" | "med" | "low" | "done";
+   
 
 function App() {
    
@@ -15,7 +19,7 @@ function App() {
         JSON.parse(localStorage.getItem("list") || "[]"),
     );
 
-    const [filterPriority, setFilterPriority] = useState("all");
+    const [filterPriority, setFilterPriority] = useState<FilterOption>("all");
 
     useEffect(() => {
         localStorage.setItem("list", JSON.stringify(task));

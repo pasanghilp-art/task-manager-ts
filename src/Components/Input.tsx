@@ -10,7 +10,7 @@ type InputProps = {
 
 export function Input({ task, setTask }: InputProps) {
     const [text, setText] = useState("");
-    const [priority, setPriority] = useState("high");
+    const [priority, setPriority] = useState<Task["priority"]>("high");
 
     const addBtn = () => {
         const trimed = text.trim();
@@ -30,11 +30,11 @@ export function Input({ task, setTask }: InputProps) {
         setText("");
     };
 
-    function saveText(event) {
+    function saveText(event: React.ChangeEvent<HTMLInputElement>) {
         setText(event.target.value);
     }
 
-    function KeyPressedEvent(event) {
+    function KeyPressedEvent(event: React.KeyboardEvent<HTMLInputElement>) {
         if (event.key === "Enter") {
             addBtn();
         }
@@ -48,7 +48,7 @@ export function Input({ task, setTask }: InputProps) {
                         id="taskInput"
                         type="text"
                         placeholder="Add a new task..."
-                        maxLength="80"
+                        maxLength={80}
                         autoComplete="off"
                         value={text}
                         onChange={saveText}

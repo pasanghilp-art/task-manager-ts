@@ -1,6 +1,11 @@
 import "./Stats.css";
+import type { Task } from "../App";
 
-export function Stats({ task }) {
+type StatsProps = {
+    task: Task[];
+}
+
+export function Stats({ task }: StatsProps) {
     const taskLength = task.length;
     const taskHigh = task.filter(
         (taskItem) => taskItem.priority === "high",

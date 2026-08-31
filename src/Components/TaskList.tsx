@@ -1,6 +1,14 @@
 import "./TaskList.css";
 
-export function TaskList({ task, setTask, filterPriority }) {
+import type { Task, FilterOption } from "../App";
+
+type TaskListProps = {
+    task: Task[];
+    setTask: React.Dispatch<React.SetStateAction<Task[]>>;
+    filterPriority: FilterOption;
+};
+
+export function TaskList({ task, setTask, filterPriority }: TaskListProps) {
     const filteredTask = task.filter((taskItem) => {
         if (filterPriority === "all") return true;
         if (filterPriority === "done") return taskItem.done;
@@ -16,14 +24,14 @@ export function TaskList({ task, setTask, filterPriority }) {
         );
     }
 
-    const toggleDone = (id) => {
+    const toggleDone = (id: string) => {
         const updated = task.map((t) =>
             t.id === id ? { ...t, done: !t.done } : t,
         );
         setTask(updated);
     };
 
-    const deleteTask = (id) => {
+    const deleteTask = (id: string) => {
         const updated = task.filter((taskItem) => taskItem.id !== id);
         setTask(updated);
     };

@@ -5,13 +5,13 @@ import { Input } from "../Components/Input";
 import { Stats } from "../Components/Stats";
 import { TaskList } from "../Components/TaskList";
 
-import type { Task } from "../App";
+import type { Task, FilterOption } from "../App";
 
 type HomePageProps = {
     task: Task[];
     setTask: React.Dispatch<React.SetStateAction<Task[]>>;
-    filterPriority: string;
-    setFilterPriority: React.Dispatch<React.SetStateAction<string>>;
+    filterPriority: FilterOption;
+    setFilterPriority: React.Dispatch<React.SetStateAction<FilterOption>>;
 }
 
 export function HomePage({ task, setTask, filterPriority, setFilterPriority }: HomePageProps) {

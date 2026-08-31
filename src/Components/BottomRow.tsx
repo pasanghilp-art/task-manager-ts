@@ -1,6 +1,12 @@
 import "./BottomRow.css";
 
-export function BottomRow({ task, setTask }) {
+import type {Task} from "../App";
+
+type BottomRowProps = {
+    task: Task[];
+    setTask: React.Dispatch<React.SetStateAction<Task[]>>;
+};
+export function BottomRow({ task, setTask }: BottomRowProps) {
     const updated = task.filter((taskInput) => !taskInput.done);
     const deleteCompleted = () => {
         setTask(updated);
