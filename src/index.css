@@ -1,0 +1,42 @@
+:root {
+  --bg:        #f0f4ff;
+  --card:      #ffffff;
+  --text:      #1e1e2e;
+  --muted:     #999;
+  --border:    rgba(0,0,0,0.08);
+  --high:      #ff6b6b;
+  --high-bg:   #fff0f0;
+  --high-border: rgba(255,107,107,0.3);
+  --med:       #ffa94d;
+  --med-bg:    #fff8f0;
+  --med-border: rgba(255,169,77,0.3);
+  --low:       #51cf66;
+  --low-bg:    #f0fff4;
+  --low-border: rgba(81,207,102,0.3);
+  --accent:    #748ffc;
+  --accent-bg: #eef0ff;
+  --shadow:    0 4px 20px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
